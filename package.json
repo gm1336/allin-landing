@@ -1,0 +1,12 @@
+{
+  "name": "allin-slot-machine",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npx http-server public -p 3000 -o",
+    "build": "echo 'No build step needed for static site'",
+    "preview": "npx http-server public -p 4173 -o"
+  },
+  "devDependencies": {}
+}

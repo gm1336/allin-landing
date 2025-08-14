@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$ALLIN - RUG ME Slot Machine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <main class="container">
+        <header class="title">
+            <h1>$ALLIN</h1>
+            <p class="subtitle">The Ultimate Meme Experiment</p>
+        </header>
+
+        <div class="slot-machine" id="slotMachine">
+            <div class="machine-frame">
+                <div class="screen">
+                    <div class="reels-container">
+                        <div class="reel" id="reel1">
+                            <div class="reel-symbols">
+                                <span class="symbol">ALL</span>
+                                <span class="symbol">MOON</span>
+                                <span class="symbol">RUG</span>
+                                <span class="symbol">HODL</span>
+                                <span class="symbol">WAGMI</span>
+                                <span class="symbol">DEGEN</span>
+                                <span class="symbol">PUMP</span>
+                                <span class="symbol">DUMP</span>
+                            </div>
+                        </div>
+                        <div class="reel" id="reel2">
+                            <div class="reel-symbols">
+                                <span class="symbol">IN</span>
+                                <span class="symbol">TO</span>
+                                <span class="symbol">THE</span>
+                                <span class="symbol">OR</span>
+                                <span class="symbol">NOT</span>
+                                <span class="symbol">AND</span>
+                                <span class="symbol">BUT</span>
+                                <span class="symbol">FOR</span>
+                            </div>
+                        </div>
+                        <div class="reel" id="reel3">
+                            <div class="reel-symbols">
+                                <span class="symbol">ALL</span>
+                                <span class="symbol">WIN</span>
+                                <span class="symbol">LOSE</span>
+                                <span class="symbol">REKT</span>
+                                <span class="symbol">RICH</span>
+                                <span class="symbol">BROKE</span>
+                                <span class="symbol">YOLO</span>
+                                <span class="symbol">APE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lever-container">
+                    <div class="lever" id="lever">
+                        <div class="lever-handle">
+                            <span class="lever-text">RUG ME</span>
+                        </div>
+                        <div class="lever-base"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="follow-btn" onclick="window.open('https://x.com/_rugme_', '_blank')">
+                Follow us on 𝕏
+            </button>
+        </div>
+
+        <!-- Jackpot Overlay -->
+        <div class="jackpot-overlay" id="jackpotOverlay">
+            <div class="jackpot-popup">
+                <div class="jackpot-title">🎰 JACKPOT! 🎰</div>
+                <div class="contract-info">
+                    <p>ALLIN Contract:</p>
+                    <div class="contract-address">
+                        ALLLzDbTFq8VXYwG4awsXGtv7DKU4YNHUqkJmDS39zMa
+                    </div>
+                </div>
+                <button class="close-btn" id="closeJackpot">×</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        © 2025 $ALLIN — This site is a meme experiment. Not financial advice.
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+</html>

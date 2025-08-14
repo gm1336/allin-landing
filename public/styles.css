@@ -1,0 +1,405 @@
+:root {
+    --neon-pink: #ff0080;
+    --neon-lime: #00ff80;
+    --dark-bg: #0a0a0a;
+    --darker-bg: #050505;
+    --neon-glow: 0 0 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', monospace;
+    background: var(--dark-bg);
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #ff008020, #00ff8020, #0080ff20);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+    z-index: -2;
+}
+
+.background-animation::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 255, 128, 0.03) 2px,
+        rgba(0, 255, 128, 0.03) 4px
+    );
+    animation: scanlines 0.1s linear infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes scanlines {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(4px); }
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    gap: 30px;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.title h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    background: linear-gradient(45deg, var(--neon-pink), var(--neon-lime));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: var(--neon-glow) var(--neon-pink);
+    animation: titlePulse 2s ease-in-out infinite;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #ccc;
+    margin-top: 10px;
+}
+
+@keyframes titlePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.slot-machine {
+    position: relative;
+    perspective: 1000px;
+}
+
+.machine-frame {
+    background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    border: 3px solid;
+    border-image: linear-gradient(45deg, var(--neon-pink), var(--neon-lime)) 1;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 
+        var(--neon-glow) var(--neon-pink),
+        inset 0 0 20px rgba(0, 0, 0, 0.5);
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    position: relative;
+}
+
+.screen {
+    background: #000;
+    border: 2px solid var(--neon-lime);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: inset 0 0 30px rgba(0, 255, 128, 0.3);
+}
+
+.reels-container {
+    display: flex;
+    gap: 20px;
+}
+
+.reel {
+    width: 100px;
+    height: 120px;
+    overflow: hidden;
+    border: 2px solid var(--neon-pink);
+    border-radius: 8px;
+    background: #111;
+    position: relative;
+}
+
+.reel-symbols {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 120px;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--neon-lime);
+    text-shadow: var(--neon-glow) var(--neon-lime);
+    border-bottom: 1px solid rgba(255, 0, 128, 0.3);
+}
+
+.lever-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lever {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    user-select: none;
+}
+
+.lever:hover {
+    transform: scale(1.05);
+}
+
+.lever-handle {
+    width: 80px;
+    height: 120px;
+    background: linear-gradient(135deg, var(--neon-pink), var(--neon-lime));
+    border-radius: 40px 40px 10px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--neon-glow) var(--neon-pink);
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.lever-text {
+    color: #000;
+    font-weight: 900;
+    font-size: 12px;
+    transform: rotate(-10deg);
+    text-shadow: none;
+}
+
+.lever-base {
+    width: 60px;
+    height: 40px;
+    background: linear-gradient(135deg, #333, #555);
+    border-radius: 10px;
+    border: 2px solid var(--neon-lime);
+}
+
+.lever.pulling .lever-handle {
+    transform: rotateZ(20deg);
+}
+
+.machine-frame.shaking {
+    animation: machineShake 0.5s ease-in-out;
+}
+
+@keyframes machineShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px) rotateZ(-1deg); }
+    75% { transform: translateX(5px) rotateZ(1deg); }
+}
+
+.spinning .reel-symbols {
+    animation: reelSpin 2s ease-out;
+}
+
+@keyframes reelSpin {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-800px); }
+}
+
+.controls {
+    display: flex;
+    gap: 20px;
+}
+
+.follow-btn {
+    background: linear-gradient(45deg, var(--neon-pink), var(--neon-lime));
+    color: #000;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-family: 'Orbitron', monospace;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--neon-glow) var(--neon-pink);
+}
+
+.follow-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        var(--neon-glow) var(--neon-pink),
+        0 10px 20px rgba(255, 0, 128, 0.3);
+}
+
+.jackpot-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: overlayFade 0.5s ease;
+}
+
+.jackpot-overlay.show {
+    display: flex;
+}
+
+@keyframes overlayFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.jackpot-popup {
+    background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    border: 3px solid;
+    border-image: linear-gradient(45deg, var(--neon-pink), var(--neon-lime)) 1;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    max-width: 90%;
+    box-shadow: 
+        var(--neon-glow) var(--neon-pink),
+        0 0 50px rgba(255, 0, 128, 0.5);
+    animation: jackpotPulse 1s ease-in-out infinite;
+}
+
+@keyframes jackpotPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.jackpot-title {
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(45deg, var(--neon-pink), var(--neon-lime));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 30px;
+    animation: jackpotFlash 0.5s ease-in-out infinite;
+}
+
+@keyframes jackpotFlash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.contract-info p {
+    font-size: 1.2rem;
+    color: #ccc;
+    margin-bottom: 10px;
+}
+
+.contract-address {
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    color: var(--neon-lime);
+    background: rgba(0, 255, 128, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid var(--neon-lime);
+    word-break: break-all;
+    text-shadow: var(--neon-glow) var(--neon-lime);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--neon-pink);
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.close-btn:hover {
+    transform: scale(1.2);
+    color: var(--neon-lime);
+}
+
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #666;
+    font-size: 14px;
+    border-top: 1px solid rgba(255, 0, 128, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .title h1 {
+        font-size: 2.5rem;
+    }
+    
+    .machine-frame {
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+    }
+    
+    .reels-container {
+        gap: 10px;
+    }
+    
+    .reel {
+        width: 80px;
+        height: 100px;
+    }
+    
+    .symbol {
+        height: 100px;
+        font-size: 14px;
+    }
+    
+    .lever-handle {
+        width: 60px;
+        height: 100px;
+    }
+    
+    .jackpot-title {
+        font-size: 2rem;
+    }
+    
+    .jackpot-popup {
+        padding: 20px;
+    }
+}
